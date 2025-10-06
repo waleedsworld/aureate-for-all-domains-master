@@ -1,0 +1,11 @@
+# Local tooling / build scratch
+.agent-tmp/
+venv/
+node_modules/
+
+# macOS / editor cruft
+.DS_Store
+._*
+*.swp
+.idea/
+.vscode/
