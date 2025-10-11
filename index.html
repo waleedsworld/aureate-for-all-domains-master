@@ -28,7 +28,7 @@
     <!-- Starry Background -->
     <div class="stars"></div>
     <div class="twinkling"></div>
-
+    
     <!-- Main Content -->
     <div class="container-fluid">
       <div class="row justify-content-center align-items-center min-vh-100">
@@ -40,13 +40,326 @@
                 <div class="logo-inner">
                   <span class="logo-text">AA</span>
                 </div>
-              </div>
-            </div>
+        </div>
+      </div>
             <h1 class="main-title">Acceptly AI</h1>
             <p class="subtitle">AI-Powered College Counseling</p>
+          </div>
+
+          <!-- Beta Signup Form -->
+          <div class="beta-signup-section">
+            <div class="signup-card">
+              <h2 class="signup-title">Get Early Access</h2>
+              <p class="signup-description">
+                Be the first to experience AI-powered college counseling. 
+                Apply to colleges with one click, meet counselors, and get personalized guidance.
+              </p>
+              
+              <form class="beta-form" id="betaForm">
+              <div class="form-group">
+                <div class="input-group">
+                  <input
+                    type="email"
+                    class="form-control email-input"
+                    placeholder="Enter your email address"
+                    required
+                    id="emailInput"
+                  >
+                  <div class="input-group-append">
+                    <button class="btn btn-primary submit-btn" type="submit">
+                      <span class="btn-text">Notify Me</span>
+                      <span class="btn-loading" style="display: none;">
+                        <div class="spinner"></div>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-message" id="formMessage"></div>
+            </form>
+          </div>
+
+          <!-- Features Preview -->
+          <div class="features-preview mt-5">
+            <div class="row">
+              <div class="col-md-4 col-sm-6 mb-4">
+                <div class="feature-card">
+                  <div class="feature-icon">
+                    <i class="material-icons">school</i>
+                  </div>
+                  <h4>One-Click Applications</h4>
+                  <p>Apply to multiple colleges with a single click using AI</p>
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-6 mb-4">
+                <div class="feature-card">
+                  <div class="feature-icon">
+                    <i class="material-icons">psychology</i>
+                  </div>
+                  <h4>AI Counselors</h4>
+                  <p>Meet with AI-powered college counselors 24/7</p>
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-6 mb-4">
+                <div class="feature-card">
+                  <div class="feature-icon">
+                    <i class="material-icons">auto_awesome</i>
+                  </div>
+                  <h4>Personalized Guidance</h4>
+                  <p>Get tailored college recommendations and application strategies</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-links mt-5">
+            <a href="mailto:acceptlyai@gmail.com" class="social-link">
+              <i class="material-icons">email</i>
+            </a>
+            <a href="#" class="social-link" id="shareBtn">
+              <i class="material-icons">share</i>
+            </a>
+            <a href="#" class="social-link" id="infoBtn" data-toggle="modal" data-target="#infoModal">
+              <i class="material-icons">info</i>
+            </a>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Info Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content info-modal">
+          <div class="modal-header">
+            <h5 class="modal-title" id="infoModalLabel">
+              <i class="material-icons">info</i>
+              About Acceptly AI
+            </h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="info-content">
+              <div class="info-section">
+                <h6><i class="material-icons">school</i> What is Acceptly AI?</h6>
+                <p>Acceptly AI is a revolutionary AI-powered college counseling platform that simplifies the college application process. Our intelligent system helps students apply to multiple colleges with just one click while providing personalized guidance through AI counselors.</p>
+              </div>
+              
+              <div class="info-section">
+                <h6><i class="material-icons">psychology</i> Key Features</h6>
+                <ul>
+                  <li><strong>One-Click Applications:</strong> Apply to multiple colleges simultaneously</li>
+                  <li><strong>AI Counselors:</strong> 24/7 access to intelligent college guidance</li>
+                  <li><strong>Personalized Recommendations:</strong> Tailored college suggestions based on your profile</li>
+                  <li><strong>Smart Matching:</strong> AI-powered college-student compatibility analysis</li>
+                </ul>
+              </div>
+              
+              <div class="info-section">
+                <h6><i class="material-icons">rocket_launch</i> Coming Soon</h6>
+                <p>We're currently in development and will be launching soon. Sign up for early access to be among the first to experience the future of college counseling.</p>
+      </div>
+     
+              <div class="info-section">
+                <h6><i class="material-icons">contact_mail</i> Contact</h6>
+                <p>For more information or inquiries, please contact us at <a href="mailto:acceptlyai@gmail.com">acceptlyai@gmail.com</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <a href="mailto:acceptlyai@gmail.com" class="btn btn-primary">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+      <footer class="footer">
+        <div class="container text-center">
+        <p>&copy; 2025 Acceptly AI. All rights reserved.</p>
+        </div>
+      </footer>
+
+    <!-- JavaScript -->
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+      integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+      integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+      crossorigin="anonymous"
+    ></script>
+    
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+      // Initialize EmailJS
+      (function() {
+        emailjs.init("_w4GalaGp-_8fy8Zq"); // Your public API key
+      })();
+
+      // Beta form submission with EmailJS
+      document.getElementById('betaForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('emailInput').value;
+        const submitBtn = document.querySelector('.submit-btn');
+        const btnText = document.querySelector('.btn-text');
+        const btnLoading = document.querySelector('.btn-loading');
+        const formMessage = document.getElementById('formMessage');
+        
+        // Validate email
+        if (!email || !isValidEmail(email)) {
+          formMessage.innerHTML = '<div class="alert alert-danger">Please enter a valid email address.</div>';
+          formMessage.style.display = 'block';
+          return;
+        }
+        
+        // Show loading state
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline-block';
+        submitBtn.disabled = true;
+        formMessage.style.display = 'none';
+        
+        // Send email using EmailJS
+        emailjs.send("service_7rhw2xa", "template_69iisdm", {
+          email: email,
+          to_email: "acceptlyai@gmail.com",
+          from_name: "Acceptly AI Beta Signup",
+          message: `New beta signup from: ${email}`,
+          reply_to: email
+        })
+        .then(function(response) {
+          console.log('SUCCESS!', response.status, response.text);
+          
+          // Hide loading state
+          btnText.style.display = 'inline';
+          btnLoading.style.display = 'none';
+          submitBtn.disabled = false;
+          
+          // Show success message
+          formMessage.innerHTML = '<div class="alert alert-success">🎉 You\'re in! Check your inbox for the Acceptly Beta email.</div>';
+          formMessage.style.display = 'block';
+
+          // Clear form
+          document.getElementById('emailInput').value = '';
+          
+          // Hide message after 8 seconds
+          setTimeout(() => {
+            formMessage.style.display = 'none';
+          }, 8000);
+        })
+        .catch(function(error) {
+          console.error('FAILED...', error);
+          
+          // Hide loading state
+          btnText.style.display = 'inline';
+          btnLoading.style.display = 'none';
+          submitBtn.disabled = false;
+          
+          // Show error message
+          formMessage.innerHTML = '<div class="alert alert-danger">Something went wrong. Please try again or contact us directly.</div>';
+          formMessage.style.display = 'block';
+          
+          // Hide message after 5 seconds
+          setTimeout(() => {
+            formMessage.style.display = 'none';
+          }, 5000);
+        });
+      });
+
+      // Email validation function
+      function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+
+      // Share button - copy link functionality
+      document.getElementById('shareBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const url = 'https://acceptly.ai/';
+        
+        // Try to use the modern clipboard API
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(function() {
+            showCopyNotification('Link copied to clipboard!');
+          }).catch(function() {
+            fallbackCopyTextToClipboard(url);
+          });
+        } else {
+          fallbackCopyTextToClipboard(url);
+        }
+      });
+
+      // Fallback copy function for older browsers
+      function fallbackCopyTextToClipboard(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+            showCopyNotification('Link copied to clipboard!');
+          } else {
+            showCopyNotification('Please copy this link manually: ' + text);
+          }
+        } catch (err) {
+          showCopyNotification('Please copy this link manually: ' + text);
+        }
+        
+        document.body.removeChild(textArea);
+      }
+
+      // Show copy notification
+      function showCopyNotification(message) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = 'copy-notification';
+        notification.innerHTML = `
+          <div class="notification-content">
+            <i class="material-icons">check_circle</i>
+            <span>${message}</span>
+          </div>
+        `;
+        
+        // Add to page
+        document.body.appendChild(notification);
+        
+        // Show notification
+        setTimeout(() => {
+          notification.classList.add('show');
+        }, 100);
+        
+        // Remove notification after 3 seconds
+        setTimeout(() => {
+          notification.classList.remove('show');
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.parentNode.removeChild(notification);
+            }
+          }, 300);
+        }, 3000);
+      }
+    </script>
   </body>
 </html>
