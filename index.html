@@ -232,9 +232,27 @@
       const EMAILJS_PUBLIC_KEY = "_w4GalaGp-_8fy8Zq";
       const EMAILJS_SERVICE_ID = "service_7rhw2xa";
       const EMAILJS_TEMPLATE_ID = "template_69iisdm";
+      const STORAGE_KEY = "acceptly_beta_signup";
 
-      // Initialize EmailJS
-      emailjs.init(EMAILJS_PUBLIC_KEY);
+      // Initialize EmailJS if the library loaded
+      const emailjsReady = typeof emailjs !== 'undefined';
+      if (emailjsReady) {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+      }
+
+      // Returning visitor: if they already joined, greet them instead of re-asking.
+      (function restoreSignupState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return;
+          const formMessage = document.getElementById('formMessage');
+          const form = document.getElementById('betaForm');
+          if (formMessage && form) {
+            formMessage.innerHTML = '<div class="alert alert-success">🎉 You\'re already on the Acceptly beta list. We\'ll be in touch soon!</div>';
+            formMessage.style.display = 'block';
+          }
+        } catch (err) { /* localStorage unavailable — no problem */ }
+      })();
 
       // Beta form submission with EmailJS
       document.getElementById('betaForm').addEventListener('submit', function(e) {
@@ -259,6 +277,16 @@
         submitBtn.disabled = true;
         formMessage.style.display = 'none';
         
+        // If the EmailJS library failed to load, fall back to a mailto link.
+        if (!emailjsReady) {
+          btnText.style.display = 'inline';
+          btnLoading.style.display = 'none';
+          submitBtn.disabled = false;
+          formMessage.innerHTML = '<div class="alert alert-info">Almost there — <a href="mailto:acceptlyai@gmail.com?subject=Beta%20signup&body=' + encodeURIComponent(email) + '" style="color:inherit;text-decoration:underline;">email us to join the beta</a>.</div>';
+          formMessage.style.display = 'block';
+          return;
+        }
+
         // Send email using EmailJS
         emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
           email: email,
@@ -275,6 +303,9 @@
           btnLoading.style.display = 'none';
           submitBtn.disabled = false;
           
+          // Remember this signup so returning visitors aren't asked again
+          try { localStorage.setItem(STORAGE_KEY, email); } catch (err) { /* ignore */ }
+
           // Show success message
           formMessage.innerHTML = '<div class="alert alert-success">🎉 You\'re in! Check your inbox for the Acceptly Beta email.</div>';
           formMessage.style.display = 'block';
