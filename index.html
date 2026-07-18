@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
+    <!-- SEO -->
+    <meta name="description" content="Acceptly AI is an AI-powered college counseling platform. Apply to colleges with one click, meet 24/7 AI counselors, and get personalized application guidance. Join the beta." />
+    <meta name="keywords" content="Acceptly AI, college counseling, AI college advisor, college application, one-click apply, admissions, beta" />
+    <meta name="author" content="Acceptly AI" />
+    <meta name="theme-color" content="#667eea" />
+    <link rel="canonical" href="https://acceptly.ai/" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Acceptly AI — AI-Powered College Counseling" />
+    <meta property="og:description" content="Apply to colleges with one click, meet 24/7 AI counselors, and get personalized guidance. Get early access to the beta." />
+    <meta property="og:url" content="https://acceptly.ai/" />
+    <meta property="og:site_name" content="Acceptly AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Acceptly AI — AI-Powered College Counseling" />
+    <meta name="twitter:description" content="Apply to colleges with one click, meet 24/7 AI counselors, and get personalized guidance. Get early access to the beta." />
+
+    <!-- Favicon (inline, self-contained) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23667eea'/><stop offset='1' stop-color='%23764ba2'/></linearGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/><text x='50' y='67' font-family='Arial,sans-serif' font-size='46' font-weight='bold' fill='white' text-anchor='middle'>AA</text></svg>" />
+
     <!-- Bootstrap -->
     <link
       rel="stylesheet"
@@ -57,11 +77,13 @@
               
               <form class="beta-form" id="betaForm">
               <div class="form-group">
+                <label for="emailInput" class="sr-only">Email address</label>
                 <div class="input-group">
                   <input
                     type="email"
                     class="form-control email-input"
                     placeholder="Enter your email address"
+                    autocomplete="email"
                     required
                     id="emailInput"
                   >
@@ -114,14 +136,14 @@
 
           <!-- Social Links -->
           <div class="social-links mt-5">
-            <a href="mailto:acceptlyai@gmail.com" class="social-link">
-              <i class="material-icons">email</i>
+            <a href="mailto:acceptlyai@gmail.com" class="social-link" aria-label="Email Acceptly AI" title="Email us">
+              <i class="material-icons" aria-hidden="true">email</i>
             </a>
-            <a href="#" class="social-link" id="shareBtn">
-              <i class="material-icons">share</i>
+            <a href="#" class="social-link" id="shareBtn" aria-label="Copy share link" title="Share">
+              <i class="material-icons" aria-hidden="true">share</i>
             </a>
-            <a href="#" class="social-link" id="infoBtn" data-toggle="modal" data-target="#infoModal">
-              <i class="material-icons">info</i>
+            <a href="#" class="social-link" id="infoBtn" data-toggle="modal" data-target="#infoModal" aria-label="About Acceptly AI" title="About">
+              <i class="material-icons" aria-hidden="true">info</i>
             </a>
           </div>
         </div>
@@ -206,10 +228,13 @@
     
     <!-- Custom JavaScript -->
     <script>
+      // EmailJS config (public, client-side keys — safe to expose by design)
+      const EMAILJS_PUBLIC_KEY = "_w4GalaGp-_8fy8Zq";
+      const EMAILJS_SERVICE_ID = "service_7rhw2xa";
+      const EMAILJS_TEMPLATE_ID = "template_69iisdm";
+
       // Initialize EmailJS
-      (function() {
-        emailjs.init("_w4GalaGp-_8fy8Zq"); // Your public API key
-      })();
+      emailjs.init(EMAILJS_PUBLIC_KEY);
 
       // Beta form submission with EmailJS
       document.getElementById('betaForm').addEventListener('submit', function(e) {
@@ -235,7 +260,7 @@
         formMessage.style.display = 'none';
         
         // Send email using EmailJS
-        emailjs.send("service_7rhw2xa", "template_69iisdm", {
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
           email: email,
           to_email: "acceptlyai@gmail.com",
           from_name: "Acceptly AI Beta Signup",

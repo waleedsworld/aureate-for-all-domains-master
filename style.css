@@ -682,3 +682,41 @@ body {
         transform: translateY(0);
     }
     }
+/* ── Accessibility & polish (added in refresh) ────────────────────── */
+
+/* On very small screens, stack the button under the email field so
+   neither gets squeezed on a phone. */
+@media (max-width: 420px) {
+    .beta-form .input-group {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .beta-form .email-input {
+        width: 100%;
+        border-radius: 50px !important;
+        text-align: center;
+    }
+    .beta-form .input-group-append {
+        width: 100%;
+        margin-left: 0;
+    }
+    .beta-form .submit-btn {
+        width: 100%;
+        border-radius: 50px !important;
+    }
+}
+
+/* Respect users who prefer reduced motion: calm the ambient animations. */
+@media (prefers-reduced-motion: reduce) {
+    .stars,
+    .twinkling,
+    .logo-circle,
+    .logo-circle::before,
+    .main-title,
+    .spinner {
+        animation: none !important;
+    }
+    * {
+        transition-duration: 0.01ms !important;
+    }
+}
